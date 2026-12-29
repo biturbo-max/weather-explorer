@@ -1,0 +1,6 @@
+name = "weather-explorer-api"
+main = "src/index.js"
+compatibility_date = "2026-12-29"
+
+[vars]
+ALLOWED_ORIGIN = "https://YOUR_GITHUB_USERNAME.github.io"

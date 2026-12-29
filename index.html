@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf4ff"><meta name="description" content="기상청 데이터를 탐색하는 고등학생용 날씨 대시보드">
+  <title>날씨 탐험 대시보드</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-mark">☀</span><span>날씨 탐험<small>WEATHER LAB</small></span></a>
+      <nav><a class="nav-item active" href="#top">⌂ <span>대시보드</span></a><a class="nav-item" href="#categories">▦ <span>기상 데이터</span></a><button class="nav-item" id="open-settings">⚙ <span>API 연결 설정</span></button></nav>
+      <div class="sidebar-note"><div class="planet">🌏</div><b>오늘의 날씨를<br>데이터로 탐험해요!</b><small>관측하고 비교하고<br>새로운 사실을 발견해 보세요.</small></div>
+      <div class="sidebar-foot">KMA WEATHER DATA<br>학습·탐구용 대시보드</div>
+    </aside>
+    <main id="top" class="main-content">
+      <header class="topbar"><div><p class="eyebrow">KOREA METEOROLOGICAL ADMINISTRATION</p><h1>날씨 탐험 대시보드</h1><p class="subtitle">기상청 데이터로 읽는 오늘의 날씨</p></div><div class="top-actions"><label class="location-select">⌖ <select id="region"><option value="143">대구광역시</option><option value="108">서울특별시</option><option value="159">부산광역시</option><option value="156">광주광역시</option><option value="133">대전광역시</option><option value="112">인천광역시</option><option value="146">전주시</option><option value="152">울산광역시</option></select></label><span class="updated" id="updated">업데이트 대기</span><button class="icon-button" id="refresh" aria-label="새로고침">↻</button><button class="mobile-settings" id="mobile-settings">⚙</button></div></header>
+      <section class="welcome-banner"><div><span class="banner-tag">TODAY'S WEATHER</span><h2>하늘을 관찰하고<br>날씨의 비밀을 찾아보세요.</h2><p>실제 기상청 관측·예보 데이터를 카드별로 확인할 수 있어요.</p></div><div class="banner-art" aria-hidden="true">⛅</div></section>
+      <section class="section-heading" id="categories"><div><h2>기상 데이터 탐험</h2><p>관심 있는 분야를 선택해 자세히 살펴보세요.</p></div><span class="section-count">기본 데이터 7종</span></section>
+      <div class="card-grid" id="main-cards"></div>
+      <section class="more-panel"><button class="more-toggle" id="more-toggle" aria-expanded="false"><span><b>＋ 더 많은 기상 데이터</b><small>관측·분석 분야를 추가로 탐색해 보세요.</small></span><span class="chevron">⌄</span></button><div class="extra-grid hidden" id="extra-cards"></div></section>
+      <section class="learning-strip"><div class="learning-icon">🔎</div><div><b>오늘의 탐구 질문</b><p>기온과 습도는 어떤 관계가 있을까요? 서로 다른 지역의 관측값을 비교해 보세요.</p></div></section>
+      <footer>자료 출처: 기상청 API허브 · 본 대시보드는 교육·탐구 목적으로 제작되었습니다. <a href="https://apihub.kma.go.kr/" target="_blank" rel="noreferrer">기상청 API허브 ↗</a></footer>
+    </main>
+  </div>
+  <dialog id="detail-dialog" class="dialog"><div class="dialog-head"><div><span id="detail-icon" class="detail-icon">☀</span><div><h2 id="detail-title">데이터</h2><p id="detail-desc"></p></div></div><button class="close-button" data-close="detail-dialog">×</button></div><div id="detail-body" class="detail-body"><div class="empty-state">카드를 선택하면 데이터를 불러옵니다.</div></div><div class="dialog-foot"><small>데이터 제공: 기상청 API허브</small><button class="primary-button" data-close="detail-dialog">닫기</button></div></dialog>
+  <dialog id="settings-dialog" class="dialog settings-dialog"><div class="dialog-head"><div><span class="detail-icon">⚙</span><div><h2>API 연결 설정</h2><p>인증키는 서버에서 안전하게 관리합니다.</p></div></div><button class="close-button" data-close="settings-dialog">×</button></div><div class="settings-content"><div class="secure-callout"><b>🔒 인증키 보호</b><p>이 화면에는 인증키를 입력하지 않습니다. Cloudflare Worker의 비밀 변수(KMA_API_KEY)에 저장하면 브라우저나 GitHub 저장소에 노출되지 않습니다.</p></div><label class="field-label" for="worker-url">API 중계 서버 주소</label><input id="worker-url" class="text-input" type="url" placeholder="https://your-worker.workers.dev"><p class="field-help">Cloudflare Worker 배포 후 발급된 주소를 입력하세요.</p><div class="connection-row"><span id="connection-dot" class="status-dot"></span><span id="connection-status">서버 주소 미설정</span></div><div class="setup-steps"><b>연결 방법</b><ol><li>기상청 API허브에서 인증키 발급</li><li>Cloudflare Worker에 <code>KMA_API_KEY</code> 비밀 변수 등록</li><li>위 입력란에 Worker 주소를 저장하고 연결 테스트</li></ol></div><button class="primary-button full" id="save-worker">주소 저장 및 연결 테스트</button></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
